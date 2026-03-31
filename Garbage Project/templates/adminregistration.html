@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SwachhSetu | Grand Admin Registry</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --royal-gold: linear-gradient(45deg, #bf953f, #fcf6ba, #b38728, #fbf5b7, #aa771c);
+            --deep-space: #050a14;
+            --glass: rgba(255, 255, 255, 0.03);
+            --border-glass: rgba(255, 255, 255, 0.1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: radial-gradient(circle at top left, #1a2a6c, #b21f1f, #fdbb2d);
+            background-size: 300% 300%;
+            animation: meshMove 15s ease infinite;
+            overflow: hidden;
+            perspective: 1000px;
+        }
+
+        @keyframes meshMove {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        /* Floating Royal Particles */
+        .orb {
+            position: absolute;
+            width: 400px;
+            height: 400px;
+            background: radial-gradient(circle, rgba(191, 149, 63, 0.15) 0%, transparent 70%);
+            border-radius: 50%;
+            filter: blur(60px);
+            z-index: 0;
+            animation: orbit 20s linear infinite;
+        }
+
+        @keyframes orbit {
+            from { transform: rotate(0deg) translateX(100px) rotate(0deg); }
+            to { transform: rotate(360deg) translateX(100px) rotate(-360deg); }
+        }
+
+        /* Main Registry Card */
+        .container {
+            width: 450px;
+            padding: 50px 40px;
+            background: var(--glass);
+            backdrop-filter: blur(25px);
+            border: 1px solid var(--border-glass);
+            border-radius: 30px;
+            box-shadow: 0 25px 50px rgba(0,0,0,0.6);
+            z-index: 10;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+            transition: transform 0.3s ease;
+        }
+
+        .container:hover {
+            transform: translateY(-5px) rotateX(2deg);
+        }
+
+        /* Golden Header */
+        .header h2 {
+            font-family: 'Cinzel', serif;
+            font-size: 28px;
+            background: var(--royal-gold);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 10px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .header p {
+            color: rgba(255,255,255,0.6);
+            font-size: 12px;
+            margin-bottom: 35px;
+            text-transform: uppercase;
+            letter-spacing: 4px;
+        }
+
+        /* Premium Input Fields */
+        .inputBox {
+            position: relative;
+            margin-bottom: 30px;
+        }
+
+        .inputBox input {
+            width: 100%;
+            padding: 15px 15px 15px 10px;
+            background: transparent;
+            border: none;
+            border-bottom: 1px solid rgba(255,255,255,0.2);
+            color: #fff;
+            font-size: 15px;
+            outline: none;
+            transition: 0.4s;
+        }
+
+        .inputBox label {
+            position: absolute;
+            left: 10px;
+            top: 15px;
+            color: rgba(255,255,255,0.4);
+            pointer-events: none;
+            transition: 0.3s ease-all;
+            font-size: 14px;
+        }
+
+        .inputBox input:focus + label,
+        .inputBox input:valid + label {
+            top: -15px;
+            font-size: 12px;
+            color: #bf953f;
+            font-weight: 600;
+        }
+
+        .inputBox input:focus {
+            border-bottom: 1px solid #bf953f;
+        }
+
+        /* Royal Button */
+        .btn-royal {
+            width: 100%;
+            padding: 15px;
+            margin-top: 10px;
+            border: none;
+            border-radius: 50px;
+            background: var(--royal-gold);
+            color: #222;
+            font-weight: 700;
+            font-size: 16px;
+            cursor: pointer;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            transition: 0.5s;
+            box-shadow: 0 10px 20px rgba(179, 135, 40, 0.3);
+        }
+
+        .btn-royal:hover {
+            box-shadow: 0 15px 30px rgba(179, 135, 40, 0.6);
+            transform: scale(1.02);
+            filter: brightness(1.1);
+        }
+
+        .link {
+            margin-top: 25px;
+            font-size: 13px;
+            color: rgba(255,255,255,0.6);
+        }
+
+        .link a {
+            color: #fcf6ba;
+            text-decoration: none;
+            font-weight: 600;
+            transition: 0.3s;
+        }
+
+        .link a:hover {
+            text-shadow: 0 0 10px #fcf6ba;
+        }
+
+        /* Shine Effect */
+        .container::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(to bottom right, rgba(255,255,255,0.1), transparent);
+            transform: rotate(45deg);
+            pointer-events: none;
+        }
+    </style>
+</head>
+<body>
+
+<div class="orb"></div>
+
+<div class="container">
+    <div class="header">
+        <h2>Swacch Setu</h2>
+        <p>Secure municipal potral </p>
+    </div>
+
+    <div class="inputBox">
+        <input type="text" id="name" required>
+        <label>Full Legal Name</label>
+    </div>
+
+    <div class="inputBox">
+        <input type="text" id="username" required>
+        <label>Moblie Number </label>
+    </div>
+ <div class="inputBox">
+        <input type="text" id="username" required>
+        <label>user id  </label>
+    </div>
+
+
+    <div class="inputBox">
+        <input type="password" id="password" required>
+        <label>Password</label>
+    </div>
+
+    <div class="inputBox">
+        <input type="password" id="confirm" required>
+        <label>Confirm Password</label>
+    </div>
+
+    <button class="btn-royal" onclick="registerAdmin()">Initialize Access</button>
+
+    <div class="link">
+        Existing Authority? <a href="adminlogin.html">Login Here</a>
+    </div>
+</div>
+
+<script>
+    function registerAdmin() {
+        let name = document.getElementById("name").value.trim();
+        let username = document.getElementById("username").value.trim();
+        let password = document.getElementById("password").value.trim();
+        let confirm = document.getElementById("confirm").value.trim();
+
+        if(!name || !username || !password || !confirm) {
+            alert("Entry Denied: All protocols must be completed.");
+            return;
+        }
+
+        if(password !== confirm) {
+            alert("Security Alert: Keys do not match!");
+            return;
+        }
+
+        // Simulating the "High Performance" feel with a slight delay
+        let btn = document.querySelector(".btn-royal");
+        btn.innerText = "AUTHENTICATING...";
+        btn.style.opacity = "0.7";
+
+        setTimeout(() => {
+            fetch('/adminregister', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json'
+                },
+                body: JSON.stringify({
+                    name: name,
+                    username: username,
+                    password: password
+                })
+            })
+            .then(response => response.json())
+            .then(data => {
+                if (data.status === 'success') {
+                    alert('Registry Confirmed. Welcome, ' + name);
+                    window.location.href = 'adminlogin.html';
+                } else {
+                    alert('Registration failed: ' + (data.message || 'Unknown error'));
+                    btn.innerText = 'Initialize Access';
+                    btn.style.opacity = '1';
+                }
+            })
+            .catch(error => {
+                alert('Network error: ' + error);
+                btn.innerText = 'Initialize Access';
+                btn.style.opacity = '1';
+            });
+        }, 1500);
+    }
+</script>
+
+
+</body>
+</html>

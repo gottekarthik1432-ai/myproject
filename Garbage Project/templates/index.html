@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SwachhSetu - Govt Worker Dashboard</title>
+
+  <!-- Leaflet Map CSS -->
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"/>
+
+  <style>
+    *{
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: Arial, sans-serif;
+    }
+
+    /* High Graphics Background */
+    body{
+      min-height: 100vh;
+      background: radial-gradient(circle at top left, #0b5ed7 0%, transparent 40%),
+                  radial-gradient(circle at bottom right, #198754 0%, transparent 40%),
+                  linear-gradient(120deg, #0f172a, #111827);
+      color: #fff;
+      overflow-x: hidden;
+    }
+
+    /* Glass Container Effect */
+    .glass{
+      background: rgba(255,255,255,0.10);
+      border: 1px solid rgba(255,255,255,0.15);
+      border-radius: 18px;
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      box-shadow: 0 8px 25px rgba(0,0,0,0.3);
+    }
+
+    /* Navbar */
+    .navbar{
+      height: 75px;
+      background: rgba(255,255,255,0.10);
+      border-bottom: 1px solid rgba(255,255,255,0.15);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      color: white;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 20px;
+      position: sticky;
+      top: 0;
+      z-index: 999;
+    }
+
+    .brand{
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .logo{
+      height: 50px;
+      width: 50px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, #22c55e, #0b5ed7);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 24px;
+      font-weight: bold;
+      color: white;
+      box-shadow: 0 10px 20px rgba(0,0,0,0.4);
+    }
+
+    .brand h2{
+      font-size: 20px;
+      letter-spacing: 0.5px;
+    }
+
+    .brand small{
+      opacity: 0.8;
+    }
+
+    .profile{
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .profile img{
+      height: 45px;
+      width: 45px;
+      border-radius: 50%;
+      border: 2px solid rgba(255,255,255,0.6);
+      box-shadow: 0 6px 15px rgba(0,0,0,0.4);
+    }
+
+    .profile .name{
+      font-size: 14px;
+      line-height: 1.2;
+    }
+
+    /* Layout */
+    .container{
+      display: flex;
+      min-height: calc(100vh - 75px);
+    }
+
+    /* Sidebar */
+    .sidebar{
+      width: 260px;
+      padding: 20px;
+      margin: 20px;
+    }
+
+    .sidebar h3{
+      margin-bottom: 15px;
+      font-size: 16px;
+      color: #fff;
+      opacity: 0.9;
+    }
+
+    .menu a{
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 12px;
+      margin-bottom: 12px;
+      border-radius: 12px;
+      text-decoration: none;
+      color: #fff;
+      background: rgba(255,255,255,0.08);
+      font-weight: 600;
+      transition: 0.3s ease;
+    }
+
+    .menu a:hover{
+      background: linear-gradient(135deg, #0b5ed7, #22c55e);
+      transform: translateX(6px);
+      box-shadow: 0 10px 25px rgba(0,0,0,0.35);
+    }
+
+    /* Main */
+    .main{
+      flex: 1;
+      padding: 20px;
+      margin: 20px 20px 20px 0;
+    }
+
+    /* Cards */
+    .cards{
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 15px;
+      margin-bottom: 20px;
+    }
+
+    .card{
+      padding: 20px;
+      transition: 0.3s ease;
+    }
+
+    .card:hover{
+      transform: translateY(-5px);
+      box-shadow: 0 15px 35px rgba(0,0,0,0.45);
+    }
+
+    .card h4{
+      font-size: 14px;
+      margin-bottom: 8px;
+      opacity: 0.8;
+    }
+
+    .card p{
+      font-size: 28px;
+      font-weight: bold;
+      color: #fff;
+    }
+
+    /* Grid */
+    .grid{
+      display: grid;
+      grid-template-columns: 1.3fr 1fr;
+      gap: 15px;
+    }
+
+    #map{
+      height: 430px;
+      width: 100%;
+      border-radius: 18px;
+      overflow: hidden;
+      border: 1px solid rgba(255,255,255,0.15);
+      box-shadow: 0 12px 30px rgba(0,0,0,0.45);
+    }
+
+    /* Reports Table */
+    .reports{
+      padding: 15px;
+      height: 430px;
+      overflow: auto;
+    }
+
+    .reports h3{
+      margin-bottom: 12px;
+      font-size: 16px;
+      font-weight: bold;
+      color: white;
+    }
+
+    table{
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+      color: white;
+    }
+
+    th, td{
+      padding: 10px;
+      border-bottom: 1px solid rgba(255,255,255,0.15);
+      text-align: left;
+    }
+
+    th{
+      background: rgba(255,255,255,0.10);
+      position: sticky;
+      top: 0;
+      backdrop-filter: blur(8px);
+      z-index: 10;
+    }
+
+    .status{
+      padding: 6px 12px;
+      border-radius: 12px;
+      font-size: 12px;
+      font-weight: bold;
+      display: inline-block;
+    }
+
+    .pending{ background: rgba(255,193,7,0.25); color: #ffc107; }
+    .cleaned{ background: rgba(25,135,84,0.25); color: #22c55e; }
+    .inprogress{ background: rgba(13,110,253,0.25); color: #60a5fa; }
+
+    .btn{
+      padding: 6px 10px;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+      font-weight: bold;
+      font-size: 12px;
+      margin: 2px;
+      transition: 0.3s ease;
+    }
+
+    .btn-progress{
+      background: linear-gradient(135deg, #0b5ed7, #2563eb);
+      color: white;
+    }
+
+    .btn-cleaned{
+      background: linear-gradient(135deg, #198754, #22c55e);
+      color: white;
+    }
+
+    .btn:hover{
+      transform: scale(1.05);
+      box-shadow: 0 10px 20px rgba(0,0,0,0.35);
+    }
+
+    /* Mobile */
+    @media (max-width: 900px){
+      .grid{
+        grid-template-columns: 1fr;
+      }
+      .sidebar{
+        display: none;
+      }
+      .main{
+        margin: 15px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- NAVBAR -->
+  <div class="navbar">
+    <div class="brand">
+      <div class="logo">♻</div>
+      <div>
+        <h2>SwachhSetu</h2>
+        <small>Govt Worker Dashboard</small>
+      </div>
+    </div>
+
+    <div class="profile">
+      <img src="https://i.ibb.co/2FsfXqM/user.png" alt="Worker Photo">
+      <div class="name">
+        <b>Worker: Ravi Kumar</b><br>
+        <small>GHMC - Zone 3</small>
+      </div>
+    </div>
+  </div>
+
+  <!-- LAYOUT -->
+  <div class="container">
+
+    <!-- SIDEBAR -->
+    <div class="sidebar glass">
+      <h3>Menu</h3>
+      <div class="menu">
+        <a href="#">🏠 Dashboard</a>
+        <a href="#">📍 View Reports</a>
+        <a href="#">✅ Completed Work</a>
+        <a href="image.html">📷 Photo Proof</a>
+        
+        <a href="#">🚪 Logout</a>
+      </div>
+    </div>
+
+    <!-- MAIN -->
+    <div class="main">
+
+      <!-- TOP CARDS -->
+      <div class="cards">
+        <div class="card glass">
+          <h4>Total Reports</h4>
+          <p id="totalReports">0</p>
+        </div>
+        <div class="card glass">
+          <h4>Pending</h4>
+          <p id="pendingReports">0</p>
+        </div>
+        <div class="card glass">
+          <h4>In Progress</h4>
+          <p id="progressReports">0</p>
+        </div>
+        <div class="card glass">
+          <h4>Cleaned</h4>
+          <p id="cleanedReports">0</p>
+        </div>
+      </div>
+
+      <!-- MAP + REPORT LIST -->
+      <div class="grid">
+
+        <!-- MAP -->
+        <div id="map" class="glass"></div>
+
+        <!-- REPORT TABLE -->
+        <div class="reports glass">
+          <h3>🗑 Garbage Reports</h3>
+          <table>
+            <thead>
+              <tr>
+                <th>Place</th>
+                <th>Status</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody id="reportTable"></tbody>
+          </table>
+        </div>
+
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Leaflet Map JS -->
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+
+  <script>
+    // Sample garbage reports data (later you can load from database)
+    let reports = [
+      { id: 1, place: "Ameerpet Street", lat: 17.4375, lng: 78.4483, status: "Pending" },
+      { id: 2, place: "Kukatpally Road", lat: 17.4948, lng: 78.3996, status: "In Progress" },
+      { id: 3, place: "Banjara Hills", lat: 17.4123, lng: 78.4485, status: "Pending" },
+      { id: 4, place: "Secunderabad Market", lat: 17.4399, lng: 78.4983, status: "Cleaned" }
+    
+    ];
+
+    // Create map
+    const map = L.map('map').setView([17.3850, 78.4867], 12);
+
+    // OpenStreetMap tiles (FREE)
+    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+      maxZoom: 19,
+      attribution: '&copy; OpenStreetMap'
+    }).addTo(map);
+
+    function getPopupText(report){
+      return `
+        <b>📍 ${report.place}</b><br>
+        <b>Status:</b> ${report.status}<br>
+        <small>Report ID: ${report.id}</small>
+      `;
+    }
+
+    function renderDashboard(){
+      document.getElementById("reportTable").innerHTML = "";
+
+      let total = reports.length;
+      let pending = reports.filter(r => r.status === "Pending").length;
+      let progress = reports.filter(r => r.status === "In Progress").length;
+      let cleaned = reports.filter(r => r.status === "Cleaned").length;
+
+      document.getElementById("totalReports").innerText = total;
+      document.getElementById("pendingReports").innerText = pending;
+      document.getElementById("progressReports").innerText = progress;
+      document.getElementById("cleanedReports").innerText = cleaned;
+
+      if(window.markerGroup){
+        window.markerGroup.clearLayers();
+      }
+      window.markerGroup = L.layerGroup().addTo(map);
+
+      reports.forEach(report => {
+        let marker = L.marker([report.lat, report.lng]).addTo(window.markerGroup);
+        marker.bindPopup(getPopupText(report));
+
+        let statusClass =
+          report.status === "Pending" ? "pending" :
+          report.status === "In Progress" ? "inprogress" : "cleaned";
+
+        let row = document.createElement("tr");
+        row.innerHTML = `
+          <td>${report.place}</td>
+          <td><span class="status ${statusClass}">${report.status}</span></td>
+          <td>
+            <button class="btn btn-progress" onclick="markProgress(${report.id})">In Progress</button>
+            <button class="btn btn-cleaned" onclick="markCleaned(${report.id})">Cleaned</button>
+          </td>
+        `;
+
+        row.addEventListener("click", () => {
+          map.setView([report.lat, report.lng], 15);
+          marker.openPopup();
+        });
+
+        document.getElementById("reportTable").appendChild(row);
+      });
+    }
+
+    function markProgress(id){
+      reports = reports.map(r => r.id === id ? {...r, status:"In Progress"} : r);
+      renderDashboard();
+    }
+
+    function markCleaned(id){
+      reports = reports.map(r => r.id === id ? {...r, status:"Cleaned"} : r);
+      renderDashboard();
+    }
+
+    renderDashboard();
+  </script>
+
+</body>
+</html>

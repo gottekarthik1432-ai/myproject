@@ -1,0 +1,8 @@
+⚡ Simple Comparison
+Feature	Normal Database	Supabase
+Database	✅	✅
+API generation	❌	✅
+Authentication	❌	✅
+Real-time updates	❌	✅
+File storage	❌	✅
+Dashboard	Limited	Advanced

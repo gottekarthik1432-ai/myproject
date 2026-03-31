@@ -1,0 +1,667 @@
+<!DOCTYPE html>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Smart Municipal | Waste Complaint Portal</title>
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+
+<style>
+:root{
+--primary:#0f3d2e;
+--accent:#52b788;
+--dark:#020617;
+--glass:rgba(255,255,255,0.08);
+}
+
+body{
+background:linear-gradient(135deg,#020617,#0f3d2e);
+font-family:'Segoe UI',sans-serif;
+color:white;
+overflow-x:hidden;
+}
+
+.navbar{
+background:rgba(2,6,23,0.9);
+backdrop-filter:blur(15px);
+border-bottom:1px solid rgba(255,255,255,0.1);
+}
+
+.modern-carousel{
+height:70vh;
+overflow:hidden;
+}
+
+.modern-carousel .carousel-item{
+height:70vh;
+}
+
+.modern-carousel img{
+height:70vh;
+object-fit:cover;
+filter:brightness(0.6);
+transition:transform 6s ease;
+}
+
+.carousel-item.active img{
+transform:scale(1.08);
+}
+
+.modern-caption{
+bottom:50%;
+transform:translateY(50%);
+background:rgba(0,0,0,0.45);
+backdrop-filter:blur(15px);
+padding:40px;
+border-radius:25px;
+animation:fadeUp 1.2s ease;
+}
+
+.modern-caption h1{
+font-weight:700;
+background:linear-gradient(to right,#52b788,#ffffff);
+-webkit-background-clip:text;
+-webkit-text-fill-color:transparent;
+}
+
+@keyframes fadeUp{
+from{opacity:0; transform:translateY(80px);}
+to{opacity:1; transform:translateY(50%);}
+}
+
+.process-card{
+background:var(--glass);
+backdrop-filter:blur(15px);
+border-radius:25px;
+border:1px solid rgba(255,255,255,0.15);
+box-shadow:0 15px 40px rgba(0,0,0,0.4);
+transition:0.4s;
+}
+
+.process-card:hover{
+transform:translateY(-10px);
+background:rgba(255,255,255,0.12);
+}
+
+.gradient-text{
+background:linear-gradient(to right,#52b788,#ffffff);
+-webkit-background-clip:text;
+-webkit-text-fill-color:transparent;
+}
+
+.process-step{
+display:flex;
+align-items:center;
+gap:15px;
+margin-bottom:20px;
+padding:10px;
+border-radius:15px;
+transition:0.3s;
+}
+
+.process-step:hover{
+background:rgba(255,255,255,0.08);
+transform:translateX(5px);
+}
+
+.step-icon{
+width:40px;
+height:40px;
+border-radius:50%;
+background:linear-gradient(135deg,#52b788,#2d6a4f);
+display:flex;
+align-items:center;
+justify-content:center;
+font-weight:bold;
+color:white;
+box-shadow:0 8px 20px rgba(82,183,136,0.5);
+}
+
+.modern-alert{
+background:linear-gradient(135deg,#ffb703,#fb8500);
+border-radius:20px;
+color:black;
+font-weight:500;
+box-shadow:0 10px 30px rgba(251,133,0,0.4);
+animation:pulseGlow 2s infinite;
+}
+
+@keyframes pulseGlow{
+0%{box-shadow:0 0 10px rgba(251,133,0,0.5);}
+50%{box-shadow:0 0 25px rgba(251,133,0,0.9);}
+100%{box-shadow:0 0 10px rgba(251,133,0,0.5);}
+}
+
+.card{
+background:var(--glass);
+backdrop-filter:blur(15px);
+border-radius:25px;
+border:1px solid rgba(255,255,255,0.15);
+box-shadow:0 15px 40px rgba(0,0,0,0.4);
+}
+
+.form-control{
+background:rgba(255,255,255,0.1);
+color:white;
+border:1px solid rgba(255,255,255,0.2);
+}
+
+.form-control::placeholder{
+color:#ddd;
+}
+
+.btn-muni{
+background:linear-gradient(135deg,#52b788,#2d6a4f);
+border:none;
+color:white;
+font-weight:600;
+border-radius:50px;
+padding:12px;
+transition:0.4s;
+box-shadow:0 8px 20px rgba(82,183,136,0.4);
+}
+
+.btn-muni:hover{
+transform:translateY(-3px);
+box-shadow:0 12px 30px rgba(82,183,136,0.7);
+}
+
+/* SUCCESS POPUP */
+.success-overlay{
+position:fixed;
+top:0;
+left:0;
+width:100%;
+height:100%;
+background:rgba(0,0,0,0.7);
+display:flex;
+align-items:center;
+justify-content:center;
+visibility:hidden;
+opacity:0;
+transition:0.3s;
+z-index:9999;
+}
+
+.success-overlay.active{
+visibility:visible;
+opacity:1;
+}
+
+.success-box{
+background:rgba(255,255,255,0.1);
+backdrop-filter:blur(20px);
+padding:40px;
+border-radius:25px;
+text-align:center;
+box-shadow:0 20px 60px rgba(0,0,0,0.6);
+animation:popup 0.4s ease;
+}
+
+@keyframes popup{
+from{transform:scale(0.7); opacity:0;}
+to{transform:scale(1); opacity:1;}
+}
+
+.tick-icon{
+width:90px;
+height:90px;
+border-radius:50%;
+background:linear-gradient(135deg,#52b788,#2d6a4f);
+display:flex;
+align-items:center;
+justify-content:center;
+margin:0 auto 20px;
+font-size:45px;
+color:white;
+box-shadow:0 10px 30px rgba(82,183,136,0.6);
+}
+
+footer{
+background:black;
+}
+</style>
+</head>
+<body>
+
+<nav class="navbar navbar-expand-lg navbar-dark shadow">
+<div class="container">
+<a class="navbar-brand fw-bold" href="#">
+<i class="bi bi-recycle me-2"></i>SWACHH SETU
+</a>
+</div>
+</nav>
+
+<!-- SLIDES RESTORED -->
+<header id="garbageCarousel" class="carousel slide carousel-fade modern-carousel mb-5" data-bs-ride="carousel">
+<div class="carousel-inner">
+
+<div class="carousel-item active">
+<img src="https://images.unsplash.com/photo-1611284446314-60a58ac0deb9?auto=format&fit=crop&w=1350&q=80" class="d-block w-100">
+<div class="carousel-caption modern-caption">
+<h1>Clean Streets. Smart City.</h1>
+<p>Report illegal dumping instantly with digital tracking.</p>
+</div>
+</div>
+
+<div class="carousel-item">
+<img src="https://images.unsplash.com/photo-1530587191325-3db32d826c18?auto=format&fit=crop&w=1350&q=80" class="d-block w-100">
+<div class="carousel-caption modern-caption">
+<h1>Zero Waste Vision</h1>
+<p>Every complaint builds a greener future.</p>
+</div>
+</div>
+
+</div>
+</header>
+
+<!-- CONTENT SAME AS YOURS -->
+
+<!-- SUCCESS POPUP -->
+<div class="success-overlay" id="successPopup">
+<div class="success-box">
+<div class="tick-icon">
+<i class="bi bi-check-lg"></i>
+</div>
+<h4 class="fw-bold">Complaint Submitted Successfully</h4>
+<p>Your Tracking ID: <strong id="trackId"></strong></p>
+</div>
+</div>
+
+
+<div class="container">
+
+</div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+<script>
+document.getElementById('complaintForm').addEventListener('submit', function(e){
+e.preventDefault();
+const id = "MUNI-" + Math.floor(100000 + Math.random() * 900000);
+document.getElementById('trackId').innerText = id;
+const popup = document.getElementById('successPopup');
+popup.classList.add('active');
+setTimeout(()=>{ popup.classList.remove('active'); },3000);
+this.reset();
+});
+</script>
+
+</body>
+</html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Smart Municipal | Waste Complaint Portal</title>
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+
+<style>
+
+:root{
+--primary:#0f3d2e;
+--accent:#52b788;
+--dark:#020617;
+--glass:rgba(255,255,255,0.08);
+}
+
+body{
+background:linear-gradient(135deg,#020617,#0f3d2e);
+font-family:'Segoe UI',sans-serif;
+color:white;
+overflow-x:hidden;
+}
+
+/* NAVBAR */
+.navbar{
+background:rgba(2,6,23,0.9);
+backdrop-filter:blur(15px);
+border-bottom:1px solid rgba(255,255,255,0.1);
+}
+
+/* ================= CAROUSEL ================= */
+
+.modern-carousel{
+height:70vh;
+overflow:hidden;
+}
+
+.modern-carousel .carousel-item{
+height:70vh;
+}
+
+.modern-carousel img{
+height:70vh;
+object-fit:cover;
+filter:brightness(0.6);
+transition:transform 6s ease;
+}
+
+.carousel-item.active img{
+transform:scale(1.08);
+}
+
+.modern-caption{
+bottom:50%;
+transform:translateY(50%);
+background:rgba(0,0,0,0.45);
+backdrop-filter:blur(15px);
+padding:40px;
+border-radius:25px;
+animation:fadeUp 1.2s ease;
+}
+
+.modern-caption h1{
+font-weight:700;
+background:linear-gradient(to right,#52b788,#ffffff);
+-webkit-background-clip:text;
+-webkit-text-fill-color:transparent;
+}
+
+@keyframes fadeUp{
+from{opacity:0; transform:translateY(80px);}
+to{opacity:1; transform:translateY(50%);}
+}
+
+/* ================= PROCESS CARD ================= */
+
+.process-card{
+background:var(--glass);
+backdrop-filter:blur(15px);
+border-radius:25px;
+border:1px solid rgba(255,255,255,0.15);
+box-shadow:0 15px 40px rgba(0,0,0,0.4);
+transition:0.4s;
+}
+
+.process-card:hover{
+transform:translateY(-10px);
+background:rgba(255,255,255,0.12);
+}
+
+.gradient-text{
+background:linear-gradient(to right,#52b788,#ffffff);
+-webkit-background-clip:text;
+-webkit-text-fill-color:transparent;
+}
+
+.process-step{
+display:flex;
+align-items:center;
+gap:15px;
+margin-bottom:20px;
+padding:10px;
+border-radius:15px;
+transition:0.3s;
+}
+
+.process-step:hover{
+background:rgba(255,255,255,0.08);
+transform:translateX(5px);
+}
+
+.step-icon{
+width:40px;
+height:40px;
+border-radius:50%;
+background:linear-gradient(135deg,#52b788,#2d6a4f);
+display:flex;
+align-items:center;
+justify-content:center;
+font-weight:bold;
+color:white;
+box-shadow:0 8px 20px rgba(82,183,136,0.5);
+}
+
+.modern-alert{
+background:linear-gradient(135deg,#ffb703,#fb8500);
+border-radius:20px;
+color:black;
+font-weight:500;
+box-shadow:0 10px 30px rgba(251,133,0,0.4);
+animation:pulseGlow 2s infinite;
+}
+
+@keyframes pulseGlow{
+0%{box-shadow:0 0 10px rgba(251,133,0,0.5);}
+50%{box-shadow:0 0 25px rgba(251,133,0,0.9);}
+100%{box-shadow:0 0 10px rgba(251,133,0,0.5);}
+}
+
+/* ================= FORM ================= */
+
+.card{
+background:var(--glass);
+backdrop-filter:blur(15px);
+border-radius:25px;
+border:1px solid rgba(255,255,255,0.15);
+box-shadow:0 15px 40px rgba(0,0,0,0.4);
+}
+
+.form-control{
+background:rgba(255,255,255,0.1);
+color:white;
+border:1px solid rgba(255,255,255,0.2);
+}
+
+.form-control::placeholder{
+color:#ddd;
+}
+
+.btn-muni{
+background:linear-gradient(135deg,#52b788,#2d6a4f);
+border:none;
+color:white;
+font-weight:600;
+border-radius:50px;
+padding:12px;
+transition:0.4s;
+box-shadow:0 8px 20px rgba(82,183,136,0.4);
+}
+
+.btn-muni:hover{
+transform:translateY(-3px);
+box-shadow:0 12px 30px rgba(82,183,136,0.7);
+}
+
+/* ================= SUCCESS POPUP ================= */
+
+.success-overlay{
+position:fixed;
+top:0;
+left:0;
+width:100%;
+height:100%;
+background:rgba(0,0,0,0.7);
+display:flex;
+align-items:center;
+justify-content:center;
+visibility:hidden;
+opacity:0;
+transition:0.3s;
+z-index:9999;
+}
+
+.success-overlay.active{
+visibility:visible;
+opacity:1;
+}
+
+.success-box{
+background:rgba(255,255,255,0.1);
+backdrop-filter:blur(20px);
+padding:40px;
+border-radius:25px;
+text-align:center;
+box-shadow:0 20px 60px rgba(0,0,0,0.6);
+animation:popup 0.4s ease;
+}
+
+@keyframes popup{
+from{transform:scale(0.7); opacity:0;}
+to{transform:scale(1); opacity:1;}
+}
+
+.tick-icon{
+width:90px;
+height:90px;
+border-radius:50%;
+background:linear-gradient(135deg,#52b788,#2d6a4f);
+display:flex;
+align-items:center;
+justify-content:center;
+margin:0 auto 20px;
+font-size:45px;
+color:white;
+box-shadow:0 10px 30px rgba(82,183,136,0.6);
+}
+
+/* FOOTER */
+footer{
+background:black;
+}
+
+</style>
+</head>
+<body>
+
+<nav class="navbar navbar-expand-lg navbar-dark shadow">
+<div class="container">
+<a class="navbar-brand fw-bold" href="#">
+<i class="bi bi-recycle me-2"></i>SMART MUNICIPAL CONNECT
+</a>
+</div>
+</nav>
+
+<div class="container my-5">
+<div class="row g-4">
+
+<div class="col-lg-4">
+<div class="process-card p-4 mb-4">
+<h4 class="fw-bold mb-4 text-center gradient-text">
+<i class="bi bi-lightning-charge-fill me-2"></i>
+Submission Process
+</h4>
+
+<div class="process-step">
+<div class="step-icon">1</div>
+<p>Fill in location details and select waste type.</p>
+</div>
+
+<div class="process-step">
+<div class="step-icon">2</div>
+<p>Upload a clear image of the garbage site.</p>
+</div>
+
+<div class="process-step">
+<div class="step-icon">3</div>
+<p>Receive SMS Tracking ID to monitor progress.</p>
+</div>
+
+</div>
+
+<div class="modern-alert p-3">
+<i class="bi bi-exclamation-triangle-fill me-2"></i>
+<strong>Important:</strong> False reporting may lead to penalties.
+</div>
+</div>
+
+<div class="col-lg-8">
+<div class="card p-4 p-md-5">
+
+<h3 class="fw-bold mb-4 text-center">Complaint Registration Form</h3>
+
+<form id="complaintForm">
+
+<div class="row g-3 mb-4">
+<div class="col-md-6">
+<input type="text" class="form-control" placeholder="Full Name" required>
+</div>
+<div class="col-md-6">
+<input type="tel" class="form-control" placeholder="Mobile Number" required>
+</div>
+</div>
+
+<div class="mb-3">
+<input type="email" class="form-control" placeholder="Email Address" required>
+</div>
+
+<div class="row g-3 mb-3">
+<div class="col-md-6">
+<input type="text" class="form-control" placeholder="Village" required>
+</div>
+<div class="col-md-6">
+<input type="text" class="form-control" placeholder="Area" required>
+</div>
+</div>
+
+<div class="mb-4">
+<input type="text" class="form-control" placeholder="Street Address / Landmark" required>
+</div>
+
+<div class="mb-4">
+<textarea class="form-control" rows="3" placeholder="Additional Details"></textarea>
+</div>
+
+<div class="mb-4">
+<input type="file" class="form-control" accept="image/*">
+</div>
+
+<div class="d-grid">
+<button type="submit" class="btn btn-muni btn-lg">
+Submit Official Complaint
+</button>
+</div>
+
+</form>
+</div>
+</div>
+
+</div>
+</div>
+
+<!-- SUCCESS POPUP -->
+<div class="success-overlay" id="successPopup">
+<div class="success-box">
+<div class="tick-icon">
+<i class="bi bi-check-lg"></i>
+</div>
+<h4 class="fw-bold">Complaint Submitted Successfully</h4>
+<p>Your Tracking ID: <strong id="trackId"></strong></p>
+</div>
+</div>
+
+<footer class="py-4 text-center text-white-50">
+<div class="container">
+
+</div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+<script>
+document.getElementById('complaintForm').addEventListener('submit', function(e){
+e.preventDefault();
+
+const id = "MUNI-" + Math.floor(100000 + Math.random() * 900000);
+document.getElementById('trackId').innerText = id;
+
+const popup = document.getElementById('successPopup');
+popup.classList.add('active');
+
+setTimeout(()=>{
+popup.classList.remove('active');
+},3000);
+
+this.reset();
+});
+</script>
+
+</body>
+</html>
